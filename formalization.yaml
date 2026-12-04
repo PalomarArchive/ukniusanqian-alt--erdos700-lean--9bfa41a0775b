@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 700, part (b): infinitely many composite n with f(n) > sqrt(n)"
+  description: >-
+    Lean 4 / Mathlib proof that the second question of Erdős Problem 700 (Erdős–Szekeres) has a
+    positive answer. Let f(n) be the minimum of gcd(n, C(n, k)) over 1 < k ≤ n/2. For primes
+    p < q < r with q - p < r - q and 2(r - p)² < p, and n = pqr, Lucas's theorem shows that at
+    least two of p, q, r divide C(n, k) for every 0 < k ≤ n/2, so f(n) ≥ pq > sqrt(n). Such
+    triples exist with p arbitrarily large, by a Chebyshev-type bound, the pigeonhole principle
+    and a halving argument on the gaps. Hence infinitely many composite n satisfy f(n)² > n.
+  authors:
+    - "ukniusanqian-alt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "ukniusanqian-alt"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11A41"]
+
+sources:
+  - title: "Independent proof of part (b) of Problem 700"
+    authors:
+      - "A. Tresmontant"
+    id: "https://erdosproblemaday.com/submission/yzwb6a"
+    type: "web post"
+    location: "https://erdosproblemaday.com/submission/yzwb6a, Steps 1-2"
+    relationship: "adapts"
+    note: "The key lemma (primes p < q < r with q - p < r - q and 2(r - p)² < p give f(pqr) > sqrt(pqr), via Lucas's theorem) has the same hypotheses as the source. The Lean proof organizes the digit analysis as three pairwise cases and proves the existence of infinitely many triples from Mathlib's bound 2^n ≤ (n + 1) lcm(1..n), the pigeonhole principle and a halving argument; these details were written for this formalization."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #700"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "George Szekeres"
+        role: "problem-proposer"
+      - name: "Liam Price"
+        role: "first proof claim accepted by erdosproblems.com (with GPT 5.6 Sol Pro)"
+    id: "https://www.erdosproblems.com/700"
+    type: "web post"
+    location: "https://www.erdosproblems.com/700"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/700.lean"
+    relationship: "other"
+    note: "Source of the formal statement erdos_700.parts.ii and of the definition f, reproduced verbatim (Apache-2.0); that file states the theorem with sorry and contains no proof."
+
+status:
+  scope: >-
+    Fully formalizes the positive answer to part (b) of Erdős Problem 700 (statement
+    erdos_700.parts.ii of formal-conjectures). Parts (a) and (c) and the other variants in that
+    file are not addressed. The exact value f(pqr) = pq is not formalized, only f(pqr) ≥ pq.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2 (claude-fable-5-2)"]
+      framework: "Claude Code"
+      tool_setup: "An AI agent planned the proof, wrote the Lean source, compiled it with lake against pinned Mathlib and iterated on compiler errors; the human directed the work."
+      cost:
+        wall_time: "about 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "A maintainer of formal-conjectures asked for a formal proof of erdos_700.parts.ii; the agent was asked to formalize the elementary three-prime argument."
+  spend_usd: "subscription-based"
+  notes: "Proof written by an AI agent (Claude) under the direction of the repository owner; the statement was taken verbatim from google-deepmind/formal-conjectures. No human has checked the proof text; it is checked by Lean."
+
+fidelity:
+  divergences: "The theorem statement and the definition of f are identical to formal-conjectures. The existence of the prime triples is proved by a self-contained argument (Chebyshev-type bound, pigeonhole, halving of gaps) that may differ in detail from the source."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "Statement compared verbatim with formal-conjectures 700.lean; lake build passes with no sorry in the proof development; #print axioms reports only propext, Classical.choice and Quot.sound. No independent human review."
+
+alignment:
+  namespace: "Erdos700"
+  statements:
+    - source: "Erdős Problem 700, part (b)"
+      lean: "Erdos700.erdos_700.parts.ii"
+      module: "Challenge"
+      status: "proved"
+      note: "The set of composite n > 1 with f(n)² > n is infinite, where f(n) = min over 1 < k ≤ n/2 of gcd(n, C(n, k))."
+
+acknowledgements: "Mathlib (Lucas's theorem, Chebyshev bounds); google-deepmind/formal-conjectures for the statement; A. Tresmontant for the elementary three-prime argument; erdosproblems.com."
